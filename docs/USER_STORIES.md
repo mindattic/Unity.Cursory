@@ -77,3 +77,10 @@ _Nothing recorded yet._
 | UC-T54 | 2026-11-10 | chore | closed | Crash recovery / fleet sync: commit the regenerated docs/USER_STORIES.md left uncommitted after other tickets closed elsewhere | — |
 | UC-T55 | 2026-11-10 | chore | closed | Adopt the shared docs-site pipeline: turn on GitHub Pages | — |
 | UC-T56 | 2026-11-17 | docs | closed | Update USER_STORIES.md | — |
+| UC-T57 | 2026-11-22 | feature | open | Define the puzzle/level data format and save/load for the tether-and-pull mechanic in Unity.Cursory | — |
+| UC-T58 | 2026-11-22 | feature | open | Build the in-game editor UI for placing blocks, anchors and edges | — |
+| UC-T59 | 2026-11-22 | feature | open | Add play-test from the editor and loading of user-made levels | — |
+| UC-T60 | 2026-11-22 | chore | open | Rename namespaces, asmdefs, csproj/sln names, ProjectSettings and docs from Unity.Cursory to Unity.Rea.Cursory inside this repo | — |
+| UC-T61 | 2026-11-22 | chore | open | Rename the local folder and GitHub repo to Unity.Rea.Cursory and update the git remote | — |
+| UC-T62 | 2026-11-22 | chore | open | Update other repos' references (Orchestrator, Tickets, Launcher, Browser, CI/deploy scripts) to the new name and verify build | — |
+| UC-T63 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
