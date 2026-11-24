@@ -59,7 +59,7 @@ Assets/Unity.Cursory/Runtime   Unity.Cursory.Runtime  MonoBehaviours: camera, ph
 Assets/Unity.Cursory/Editor    Unity.Cursory.Editor   ProjectSetup: writes the URP 2D pipeline and Main scene
 Tests/Core.Tests              dotnet NUnit (net10.0) over Unity.Cursory.Core, no editor needed
 Packages/manifest.json        file:../../Unity.Multiplayer/unity/com.mindattic.unity.multiplayer
-                              file:../../MindAttic.Capture/unity/com.mindattic.capture
+                              file:../../MindAttic.Media.Capture/unity/com.mindattic.media.capture
                               file:../../MindAttic.Components/unity/com.mindattic.components.unity (every menu and HUD widget)
                               file:../../Unity.Shared/unity/com.mindattic.unity.shared (the player's profile: name, colour)
 ```
@@ -70,7 +70,7 @@ Packages/manifest.json        file:../../Unity.Multiplayer/unity/com.mindattic.u
 - **Physics:** Physics2D, gravity 0 (top-down). From UC-T6 the server steps it in Script mode at
   1/30 s from the network tick; clients never simulate.
 - **Packages** resolve from the sibling checkouts, so the repo must sit next to Unity.Multiplayer,
-  MindAttic.Capture and MindAttic.Components (as it does under `D:\Projects\MindAttic`).
+  MindAttic.Media.Capture and MindAttic.Components (as it does under `D:\Projects\MindAttic`).
 
 ## 5. The Laws {#UC-§5}
 

@@ -56,7 +56,7 @@ Try it: on Windows, clone the repo with its sibling packages and run `run.bat` (
 ### Prerequisites
 
 - Windows 10 or 11 and Unity 6000.4.3f1 (add Linux Dedicated Server Build Support to run a server).
-- The sibling repos checked out next to this one, because `Packages/manifest.json` references them by `file:../../` path: [Unity.Multiplayer](https://github.com/mindattic/Unity.Multiplayer), [MindAttic.Components](https://github.com/mindattic/MindAttic.Components), [Unity.Shared](https://github.com/mindattic/Unity.Shared) and [MindAttic.Capture](https://github.com/mindattic/MindAttic.Capture).
+- The sibling repos checked out next to this one, because `Packages/manifest.json` references them by `file:../../` path: [Unity.Multiplayer](https://github.com/mindattic/Unity.Multiplayer), [MindAttic.Components](https://github.com/mindattic/MindAttic.Components), [Unity.Shared](https://github.com/mindattic/Unity.Shared) and [MindAttic.Media.Capture](https://github.com/mindattic/MindAttic.Media.Capture).
 - For a server: Docker Desktop (Local) or a Linux VPS with Docker (GenericVps).
 
 ```text
@@ -65,7 +65,7 @@ Try it: on Windows, clone the repo with its sibling packages and run `run.bat` (
   Unity.Multiplayer\
   MindAttic.Components\
   Unity.Shared\
-  MindAttic.Capture\
+  MindAttic.Media.Capture\
 ```
 
 ### Play

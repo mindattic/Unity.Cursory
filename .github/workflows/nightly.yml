@@ -6,7 +6,7 @@
 #
 # Secrets:
 #   UNITY_LICENSE           - required, the same Unity license file GameCI uses in Unity.Multiplayer's ci.yml.
-#   MINDATTIC_REPOS_TOKEN   - a token that can read mindattic/Unity.Multiplayer, MindAttic.Capture, MindAttic.Components
+#   MINDATTIC_REPOS_TOKEN   - a token that can read mindattic/Unity.Multiplayer, MindAttic.Media.Capture, MindAttic.Components
 #                             and Unity.Shared, if those repos are private (Packages/manifest.json takes them from
 #                             file:../../); the workflow falls back to github.token.
 #
@@ -45,8 +45,8 @@ jobs:
           token: ${{ secrets.MINDATTIC_REPOS_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: mindattic/MindAttic.Capture
-          path: MindAttic.Capture
+          repository: mindattic/MindAttic.Media.Capture
+          path: MindAttic.Media.Capture
           token: ${{ secrets.MINDATTIC_REPOS_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
@@ -87,5 +87,5 @@ jobs:
     name: Docker Compose e2e (server + 2 bots solve L2)
     uses: mindattic/Unity.Multiplayer/.github/workflows/game-smoke.yml@main
     with:
-      siblings: mindattic/MindAttic.Capture mindattic/MindAttic.Components mindattic/Unity.Shared
+      siblings: mindattic/MindAttic.Media.Capture mindattic/MindAttic.Components mindattic/Unity.Shared
     secrets: inherit

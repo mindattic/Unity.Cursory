@@ -8,7 +8,7 @@
         "Unity.Multiplayer.UI",
         "Unity.Netcode.Runtime",
         "Unity.Collections",
-        "MindAttic.Capture.Unity",
+        "MindAttic.Media.Capture.Unity",
         "MindAttic.Components.Unity",
         "MindAttic.Components.Unity.Core",
         "Unity.TextMeshPro",
