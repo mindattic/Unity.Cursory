@@ -1,58 +1,71 @@
+#Requires -Version 5.1
 <#
 .SYNOPSIS
-    Deploy Cursory's dedicated server: a thin call to Unity.Multiplayer's `mp-host game` (UM-T58).
+    This repo's run menu: 1) Redeploy  2) Run Debug  3) Run Release  (the MindAttic standard, MAT-T279).
 
 .DESCRIPTION
-    Server only: the Windows client is deployed to this PC by run.bat (tools/run.ps1, UC-T27).
-    Kept so the global /deploy router finds a run.ps1; everything it does is generic `mp-host game`, which finds
-    Unity 6000.4.3f1 from ProjectSettings/ProjectVersion.txt, builds the server package from Main.unity (the first
-    Build Settings scene) with the library's batch build, and runs the mp-host pipeline. Defaults (server name
-    'cursory', image mindattic/unity-cursory) are in mp-host.json. Any other mp-host game option passes through, e.g.
-    --public-address 203.0.113.5, --rendezvous-url ..., --upnp, --development. See docs/hosting.md.
+    Copied from MindAttic.Agency\shared\templates\run.ps1 (Write-RunPs1 in deploy-lib.ps1). run.bat beside it
+    (Write-RunBat) opens the same menu on a double-click. Everything else lives in deploy-lib.ps1's Invoke-AppRun:
+      1) Redeploy     build and deploy Debug and Release to R:\MindAttic\Apps\<repo>\{Debug,Release}
+      2) Run Debug    the dev/test copy, in this console; extra arguments pass through to the app
+      3) Run Release  the standalone copy, started the way a double-click would start it
+    Picks combine: 13 is Deploy & Run (redeploy, then run the installed Release copy).
+
+    Finding deploy-lib.ps1, first match wins:
+      1. $env:MINDATTIC_DEPLOY_LIB, the full path of a deploy-lib.ps1 (a dev copy, or a workspace elsewhere)
+      2. walking up from this folder, at each ancestor <dir>:
+           <dir>\MindAttic.Agency\shared\deploy-lib.ps1           (the canonical copy, current with main)
+           <dir>\mindattic-agent-standard\shared\deploy-lib.ps1   (the workspace-root mirror; lags until
+                                                                    sync-workspace-copy.ps1 runs)
+      3. the same two under D:\Projects\MindAttic (repos in another workspace root, e.g. D:\Projects\GunGreenEyes)
+
+    The repo's own differences go in the override block below (or in .agent\run.json; this block's keys win).
 
 .EXAMPLE
-    ./run.ps1 -DryRun
-    ./run.ps1 -Profile GenericVps --public-address 203.0.113.5
-    ./run.ps1 -Profile RunPod --rendezvous-url http://203.0.113.5:8080
-    ./run.ps1 -Profile Local
-    ./run.ps1 -Profile Local -Down
+    .\run.ps1                    the menu
+    .\run.ps1 -Redeploy -RunDebug --level 3     (a pass-through spelled like a common parameter, e.g. --verbose,
+                                                 is taken by PowerShell itself; put it in DebugArgs instead)
+    .\run.ps1 -RunRelease                       Run: the installed copy, no build
+    .\run.ps1 -Redeploy -RunRelease             Deploy & Run
+    .\run.ps1 -Redeploy -DryRun  print what would be built and launched, do nothing
 #>
-[CmdletBinding(PositionalBinding = $false)]
 param(
-    # GenericVps (default), RunPod, Local, or any other mp-host profile.
-    [Alias('Profile')]
-    [string]$HostingProfile = 'GenericVps',
-
-    # Narrate every step; nothing is built, pushed or started.
+    [switch]$Redeploy,
+    [switch]$RunDebug,
+    [switch]$RunRelease,
     [switch]$DryRun,
-
-    # Reuse the package already in Builds/ServerPackage instead of running Unity.
-    [switch]$SkipBuild,
-
-    # Local only: stop the local server.
-    [switch]$Down,
-
-    # Further mp-host game options, passed through as given.
-    [Parameter(ValueFromRemainingArguments = $true)]
-    [string[]]$MpHostArgs
+    [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
 )
-
 $ErrorActionPreference = 'Stop'
 
-$verb = if ($Down) { 'down' } elseif ($HostingProfile -eq 'Local') { 'local' } else { 'deploy' }
-$arguments = @('game', $verb, '--project', $PSScriptRoot)
-if ($verb -eq 'deploy') { $arguments += @('--profile', $HostingProfile) }
-if ($DryRun) { $arguments += '--dry-run' }
-if ($SkipBuild -and -not $Down) { $arguments += '--skip-build' }
-if ($MpHostArgs) { $arguments += $MpHostArgs }
+# The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
+$Override = @{
+    # Exe         = 'MyApp.exe'                 # exe name in both deploy folders, when it can't be detected
+    # DebugExe    = 'MyApp.Dev.exe'             # per-config exe name, over Exe
+    # ReleaseExe  = 'MyApp.exe'
+    # DebugArgs   = @('--dev')                  # always passed to Run Debug, before the pass-through arguments
+    # ReleaseArgs = @()                         # keep empty for a true standalone run
+    # PreBuild    = { param($Config, $Out) }    # or a cmd.exe line with {config} and {out}
+    # PostBuild   = 'copy /y extra.json "{out}"'
+    # Configs     = @('Debug', 'Release')       # which configs Redeploy builds
+    # Plan        = @{ Kind = 'dotnet'; Projects = @("$PSScriptRoot\src\MyApp\MyApp.csproj") }
+}
 
-# mp-host: $env:MP_HOST, else the installed tool (Unity.Multiplayer's tools/install-mp-host.ps1), else a dotnet run of
-# the Unity.Multiplayer checkout beside this repo.
-[string[]]$command = if ($env:MP_HOST) { @($env:MP_HOST) }
-    elseif (Get-Command mp-host -ErrorAction SilentlyContinue) { @('mp-host') }
-    else { @('dotnet', 'run', '--project', (Join-Path $PSScriptRoot '../Unity.Multiplayer/src/Hosting.Cli/Hosting.Cli.csproj'), '-c', 'Release', '--') }
+function Find-DeployLib {
+    if ($env:MINDATTIC_DEPLOY_LIB -and (Test-Path -LiteralPath $env:MINDATTIC_DEPLOY_LIB)) { return $env:MINDATTIC_DEPLOY_LIB }
+    $roots = @()
+    $d = $PSScriptRoot
+    while ($d) { $roots += $d; $d = Split-Path -Parent $d }
+    $roots += 'D:\Projects\MindAttic'
+    foreach ($r in $roots) {
+        foreach ($rel in 'MindAttic.Agency\shared\deploy-lib.ps1', 'mindattic-agent-standard\shared\deploy-lib.ps1') {
+            $p = Join-Path $r $rel
+            if (Test-Path -LiteralPath $p) { return $p }
+        }
+    }
+    throw 'deploy-lib.ps1 not found: clone MindAttic.Agency beside this repo, or set MINDATTIC_DEPLOY_LIB to its path.'
+}
 
-$exe = $command[0]
-$prefix = @($command | Select-Object -Skip 1)
-& $exe @prefix @arguments
-exit $LASTEXITCODE
+. (Find-DeployLib)
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+    -AppArgs $AppArgs -Override $Override

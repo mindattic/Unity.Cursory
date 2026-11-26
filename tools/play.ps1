@@ -2,15 +2,15 @@
 .SYNOPSIS
     Launches a playable Unity.Cursory for development, muted.
 .DESCRIPTION
-    Starts the deployed Unity.Cursory.exe (OutDir\Unity.Cursory.exe, building and publishing it with
-    tools\run.ps1 first when it is missing or -Build is given) with MINDATTIC_CLI_MUTED=1 and -muted,
+    Starts the deployed Unity.Cursory.exe (OutDir\Unity.Cursory.exe, building and deploying it with
+    the root run.ps1 -Redeploy first when it is missing or -Build is given) with MINDATTIC_CLI_MUTED=1 and -muted,
     so a CLI or agent launching the game never plays sound. The mute is Unity.Shared's session mute: it
     lasts for this run only and never changes the player's saved settings.json (see SessionAudio.cs and
     Unity.Shared's README "Root override for tests and automation" section). Pass -Sound to launch with
     audio. Any other arguments go to the player (for example -screen-fullscreen 0). This is for manual
     and dev testing only; tools\unity.ps1 runs the batch-mode build and test passes.
 .PARAMETER Build
-    Rebuild and publish the player with tools\run.ps1 before launching.
+    Rebuild and deploy the player with the root run.ps1 -Redeploy before launching.
 .PARAMETER Sound
     Launch with audio (no MINDATTIC_CLI_MUTED, no -muted).
 .PARAMETER Headless
@@ -20,7 +20,7 @@
 .PARAMETER Wait
     Wait for the player to exit and return its exit code.
 .PARAMETER OutDir
-    Where the player is published. Defaults to tools\run.ps1's own default, C:\Apps\Unity.Cursory.
+    Where the player is deployed. Defaults to run.ps1's Release copy, R:\MindAttic\Apps\Unity.Cursory\Release.
 .EXAMPLE
     tools\play.ps1
     tools\play.ps1 -Build
@@ -31,7 +31,7 @@ param(
     [switch]$Sound,
     [switch]$Wait,
     [switch]$Headless,
-    [string]$OutDir = 'C:\Apps\Unity.Cursory',
+    [string]$OutDir = 'R:\MindAttic\Apps\Unity.Cursory\Release',
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$PlayerArgs
 )
 
@@ -41,7 +41,7 @@ $exe = Join-Path $OutDir 'Unity.Cursory.exe'
 $log = Join-Path $repoRoot 'Logs/play.log'
 
 if ($Build -or -not (Test-Path $exe)) {
-    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'run.ps1') -OutDir $OutDir
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repoRoot 'run.ps1') -Redeploy
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
