@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Cursory",
+  "kind": "game",
+  "tagline": "Some blocks are too heavy to move alone.",
+  "summary": "Cursory is a wordless co-op physics puzzle rebuilt in Unity 6: every player is a cursor on a rope, and heavy blocks only move when several players pull together. Host from your PC, join by IP or a short code, or run a dedicated server.",
+  "pitchTitle": "A puzzle you solve by pulling together",
+  "pitch": [
+    "In Cursory every player is a cursor, and every block shows a number: its Mass, the number of cursors it takes to move it. You grab a block's rim, a rope ties you to it, and you find out by pulling whether you need a friend.",
+    "The physics are real. Your cursor is a light body pulled toward your pointer by a spring capped at your pull strength, and the rope has a maximum length, wraps corners and pulls both ways. Drag a load heavier than you and it drags you back; pull round a corner and the body spins toward you; two players on opposite ends turn a bar one cannot.",
+    "There are no words in the game. Click empty space to whistle: a ripple in your colour and your own tone is the whole vocabulary, and it turns out to be enough.",
+    "This is a faithful port of Cursory's 14 levels, with their original Masses, onto Unity Physics2D and the Unity.Multiplayer kit. The server owns the simulation, clients send only intents, and the same build runs on a player's PC or a headless Linux server."
+  ],
+  "audience": [
+    { "title": "Friends who want a co-op puzzle", "text": "Play together from one host's PC or a server, with nothing to explain beyond a whistle." },
+    { "title": "Physics puzzle fans", "text": "Rope tension, leverage and torque come straight out of the solver, not scripted animations." },
+    { "title": "Unity developers learning networking", "text": "See a complete game built on the Unity.Multiplayer kit, with no menu, build or deploy code of its own." }
+  ],
+  "features": [
+    { "title": "14 levels, ported one for one", "text": "The original levels with their original Masses, from 1 to 2.6, on real rigid bodies and friction joints." },
+    { "title": "A real rope", "text": "Grab anywhere on a body's rim and a rope ties you to it: it has a maximum length, wraps corners and pulls both ways." },
+    { "title": "Blocks, shapes and circuits", "text": "Push blocks and compound shapes onto goal pads, or carry wire ends onto terminals to light a bulb." },
+    { "title": "Say it with a whistle", "text": "Click empty space to send a ripple in your colour with your own tone. No chat, no words." },
+    { "title": "Votes", "text": "Reset or switch level by vote, with a two-thirds quorum, a 15-second timer and a live tally overlay." },
+    { "title": "Host, join by IP or by code", "text": "Join with a code like `WZY-RTM-7HK` instead of an IP. Case and dashes don't matter, and a misread 0/O or 1/I is corrected." },
+    { "title": "Back to your seat", "text": "Plain-words dialogs for every way a session ends, and automatic reconnect to the same seat after a drop." },
+    { "title": "A full HUD", "text": "Toolbar with level picker, Reset, connection status and pause, a level banner, toasts and a minimap that pans the camera." },
+    { "title": "Dedicated server and bots", "text": "One command builds and runs a headless Linux server under Docker or on a VPS, and two headless bots join by code and solve level 2 together." }
+  ],
+  "stepsTitle": "From clone to co-op",
+  "steps": [
+    { "title": "Clone the family", "text": "Check out Unity.Cursory with Unity.Multiplayer, MindAttic.Components, Unity.Shared and MindAttic.Media.Capture beside it." },
+    { "title": "Run the menu", "text": "`run.bat` builds the Windows player and starts it; or open the project in Unity 6000.4.3f1 and press Play." },
+    { "title": "Host", "text": "Choose **Host**. The lobby shows a join code with a Copy button and the live roster." },
+    { "title": "Pull together", "text": "Friends join by code or IP, you press **Start**, and the first heavy block waits." }
+  ],
+  "quickstart": {
+    "title": "Play on Windows",
+    "text": "With the sibling repos checked out beside this one and the Unity Editor closed on the project:",
+    "lang": "powershell",
+    "code": ".\\run.bat"
+  },
+  "screenshots": [
+    { "src": "docs/images/in-game-vote.png", "caption": "Level 1 with a reset vote in progress: live tally, level banner, a mass-1 block, its goal pad and the minimap.", "alt": "Cursory level 1 with the HUD toolbar, a reset vote overlay, the level banner, a block and the minimap" },
+    { "src": "docs/images/main-menu.png", "caption": "The main menu: Host, Join by IP, Join by code, Settings and Quit, with your profile name.", "alt": "The Cursory main menu" },
+    { "src": "docs/images/lobby.png", "caption": "The lobby: a join code to share, the live roster, and Start.", "alt": "The Cursory lobby with a join code and two players" }
+  ],
+  "stack": ["C#", "Unity 6", "Physics2D", "Netcode for GameObjects", "Docker"],
+  "ecosystem": {
+    "text": [
+      "Cursory is the first full game built on the Unity.Multiplayer kit: its networking, menus, lobby, votes, bots and server deploy all come from Unity.Multiplayer and MindAttic.Components, and each player's name and colour come from their Unity.Shared profile.",
+      "It is the maintained Cursory; the earlier Blazor version is an archive candidate."
+    ],
+    "related": [
+      { "name": "Unity.Multiplayer", "text": "The networking kit the game is built on" },
+      { "name": "MindAttic.Components", "text": "The menus and HUD widgets" },
+      { "name": "Unity.Shared", "text": "Player profiles, names and colours" },
+      { "name": "MindAttic.Media.Capture", "text": "Screenshot and capture tooling" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "The port is playable; going online with friends",
+    "text": "All 14 levels, the physical rope, votes, whistles, menus, lobby, reconnect and headless bots are built. The remaining work is join by code over Unity Relay so a home host's friends can join from another network, deploying the players, and a final bug hunt. Windows is the only client; the server is Linux.",
+    "milestone": "Unity.Cursory 1.0: the faithful port, playable online with friends."
+  },
+  "callToAction": "Grab a friend and pull"
+}
