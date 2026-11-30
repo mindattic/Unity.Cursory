@@ -91,11 +91,11 @@ _Nothing recorded yet._
 | UC-T68 | 2026-11-26 | feature | open | Unity.Cursory: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Cursory\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch | — |
 | UC-T69 | 2026-11-26 | chore | open | Delete the old C:\Apps\Unity.Cursory player now that R:\MindAttic\Apps\Unity.Cursory runs from both Debug and Release. Outcome: the folder is gone | — |
 | UC-T70 | 2026-11-27 | feature | open | Friends can find and join a Cursory game from anywhere, and the players are deployed where the owner runs them | — |
-| UC-T71 | 2026-11-27 | feature | open | Unity.Cursory 1.0 is bug-hunted and documented as the maintained Cursory | — |
+| UC-T71 | 2026-11-27 | feature | open | Unity.Cursory 1.0 plays without known bugs and is documented as the maintained Cursory | — |
 | UC-T72 | 2026-11-27 | feature | open | A home host gets a join code that works from another network with no port forwarding | — |
-| UC-T73 | 2026-11-27 | feature | open | Debug and Release Windows players build to R:\MindAttic\Apps\Unity.Cursory and the old C:\Apps copy is retired | — |
+| UC-T73 | 2026-11-27 | feature | open | Debug and Release Windows players are installed through the shared run menu and the old copies retired | — |
 | UC-T74 | 2026-11-27 | feature | open | Find and fix the real bugs left in the 1.0 port | — |
-| UC-T75 | 2026-11-27 | feature | open | README and BIBLE present Unity.Cursory as the maintained Cursory | — |
+| UC-T75 | 2026-11-27 | feature | open | The docs present Unity.Cursory as the maintained Cursory | — |
 | UC-T76 | 2026-11-27 | docs | open | docs/overview.md and docs/BIBLE.md say Unity.Cursory is the maintained Cursory and the Blazor Cursory repo is an archive candidate | — |
 | UC-T77 | 2026-11-27 | feature | wont-do | MS-34 check #2 (exists) fails: R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe exists | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
 | UC-T78 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 84967ea |

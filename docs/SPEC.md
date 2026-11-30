@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): the faithful Unity port of Cursory, the maintained Cursory.
 Unity.Cursory is the maintained version of Cursory, MindAttic's wordless co-op physics puzzle, rebuilt in Unity 6 on
 Unity.Multiplayer. Every player is a cursor on a real rope; heavy blocks only move when several players pull
 together; a whistle is the whole vocabulary. It is for the owner and friends playing together on Windows, hosted
@@ -187,8 +188,8 @@ Friends join from anywhere, and the players are deployed where the owner runs th
     network can join with.
   Owner step first: create the Unity Cloud project with Relay and supply its project and organization ids.
 
-#### F5.2 Deploy on R: — UC-T73 — MS-34
-- **S5.2.1 Players on R:** — UC-T68 — MS-34
+#### F5.2 Installed Windows players — UC-T73 — MS-34
+- **S5.2.1 Installed Windows players** — UC-T68 — MS-34
   As the owner, I want Debug and Release players at `R:\MindAttic\Apps\Unity.Cursory`, so that I run the game from
   the standard place.
   Acceptance:
@@ -203,13 +204,13 @@ Friends join from anywhere, and the players are deployed where the owner runs th
 Unity.Cursory 1.0 is bug-hunted and documented as the maintained Cursory. This epic is the release's polish and
 release step.
 
-#### F6.1 Bug hunt — UC-T74 — MS-34
+#### F6.1 Faithful, bug-free play — UC-T74 — MS-34
 - **S6.1.1 Exhaustive bug hunt** — UC-T64 — MS-34
   As a player, I want the port's real bugs found and fixed, so that 1.0 plays cleanly.
   Acceptance:
   - Given the whole repo, when the hunt ends, then every confirmed bug is fixed under its own ticket.
 
-#### F6.2 Successor docs — UC-T75 — MS-34
+#### F6.2 Known as the maintained Cursory — UC-T75 — MS-34
 - **S6.2.1 Name the successor** — UC-T76 — MS-34
   As a reader, I want `docs/overview.md` and `docs/BIBLE.md` to say this is the maintained Cursory, so that nobody
   works on the archived Blazor version.
@@ -226,6 +227,7 @@ release step.
 - **Secrets:** Unity Cloud ids and CI secrets live in the Vault and GitHub secrets, never in the repo.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 - **Uses:** Unity.Multiplayer (sessions, RPCs, front end, votes, bots, `mp-host`), Unity.Shared (profile name and
   colour, mute, headless), MindAttic.Components (every menu and HUD widget), MindAttic.Media.Capture.
 - **Used by:** Unity.Multiplayer's milestone sign-off (host, join by code, play a level) and its Cursory case study.
@@ -240,3 +242,4 @@ release step.
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design notes, code and the ticket history; MS-34 is the finished product; `docs/design/puzzles.md` ideas recorded as never in the product | MAT-T395 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 2 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
