@@ -38,11 +38,9 @@ UC-T39 needs the owner first: a Unity Cloud project with Relay on, and its proje
 UC-T68 and UC-T69 also belong to MindAttic.Agency's R: deploy rollout (MAT-T291, MAT-T261).
 
 ## 5. Out of scope (not before this milestone)
-- Grappling tether and other new mechanics (UC-T37) — a port, not a redesign; the rope tether already gives
-  two-player leverage.
-- A built-in level editor and user levels (UC-T38, UC-T57–T59) — Cursory never had one.
-- Renaming to Unity.Rea.Cursory (UC-T47, UC-T60–T62) — this ports MindAttic's own game, not a reverse-engineered one.
-- Cursory's dead `SwitchTile`, `Door` and `ShapeAttachment`; clients other than Windows.
+MS-34 is the finished product: nothing is deferred to a later milestone. Everything this port will never do
+(new mechanics, new puzzles, a level editor, the Unity.Rea rename, Cursory's dead types, clients other than Windows)
+is listed once, with its reason, in [SPEC.md §2.2](SPEC.md#22-never-in-the-product).
 
 ## 6. Current verified state
 See `docs/BIBLE.md` §6. In short: all 14 levels ported with their Masses, server physics on Physics2D, networked
@@ -56,3 +54,7 @@ tether camera (UC-T34), menus, lobby, reconnect, headless bots that solve level 
   quorum, 9 of 9; no dissent.
 - Triage: 15 open → done 0, duplicate 0, wont-do 11 (UC-T37, UC-T38 + T57–T59, UC-T47 + T60–T62), kept 4
   (UC-T39, UC-T64, UC-T68, UC-T69); new tasks 1 (UC-T76).
+- 2026-11-30 — MAT-T360 consolidation (MAT-T395): 5 open tasks → done 0, superseded 0, wont-do 0, kept 5 (UC-T76
+  reworded: the README is a generated wiki pointer, so the successor note goes in `docs/overview.md` and the
+  BIBLE); spec: built 18, active 5, next milestones 0 stories. MS-34 is the finished product; the 100 ideas in
+  `docs/design/puzzles.md` are recorded as never in the product (a faithful port keeps Cursory's 14 levels).

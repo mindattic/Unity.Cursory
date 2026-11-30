@@ -96,4 +96,16 @@ _Nothing recorded yet._
 | UC-T73 | 2026-11-27 | feature | open | Debug and Release Windows players build to R:\MindAttic\Apps\Unity.Cursory and the old C:\Apps copy is retired | — |
 | UC-T74 | 2026-11-27 | feature | open | Find and fix the real bugs left in the 1.0 port | — |
 | UC-T75 | 2026-11-27 | feature | open | README and BIBLE present Unity.Cursory as the maintained Cursory | — |
-| UC-T76 | 2026-11-27 | docs | open | README.md and docs/BIBLE.md say Unity.Cursory is the maintained Cursory and the Blazor Cursory repo is archived (link docs/RELEASE.md); drop wording that treats the web app as live. Docs only. | — |
+| UC-T76 | 2026-11-27 | docs | open | docs/overview.md and docs/BIBLE.md say Unity.Cursory is the maintained Cursory and the Blazor Cursory repo is an archive candidate | — |
+| UC-T77 | 2026-11-27 | feature | wont-do | MS-34 check #2 (exists) fails: R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe exists | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| UC-T78 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 84967ea |
+| UC-T79 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| UC-T80 | 2026-11-30 | feature | closed | The level model, all 14 levels with their Masses, goals, circuit and win | built: docs/BIBLE.md Â§6 |
+| UC-T81 | 2026-11-30 | feature | closed | Server Physics2D, the physical cursor and real rope, rebuilt on every level load | built: docs/BIBLE.md Â§6 |
+| UC-T82 | 2026-11-30 | feature | closed | Friends play together on a host or a dedicated server, with votes, whistles and bots | built: docs/BIBLE.md Â§6 |
+| UC-T83 | 2026-11-30 | feature | closed | Networked cursors and bodies, the front end, votes and whistles | built: docs/BIBLE.md Â§6 |
+| UC-T84 | 2026-11-30 | feature | closed | A Linux dedicated server and headless bots that solve level 2 | built: docs/BIBLE.md Â§6 |
+| UC-T85 | 2026-11-30 | feature | closed | What a player sees, and the ways the game is launched and deployed | built: docs/BIBLE.md Â§6, f3b29b7 |
+| UC-T86 | 2026-11-30 | feature | closed | HUD, minimap, camera, tethers drawn and per-player settings | built: docs/BIBLE.md Â§6, f3b29b7 |
+| UC-T87 | 2026-11-30 | feature | closed | Project skeleton, muted and headless launches, the Windows build pipeline | built: docs/BIBLE.md Â§6, f3b29b7 |
+| UC-T88 | 2026-11-30 | feature | closed | Cursory's 14 levels, rules and physics ported unchanged to Unity 6 | built: docs/BIBLE.md §6 |

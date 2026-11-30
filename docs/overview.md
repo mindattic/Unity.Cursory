@@ -13,6 +13,14 @@ Cursory, the wordless co-op physics puzzle, rebuilt in Unity 6: every player is 
 
 Try it: on Windows, clone the repo with its sibling packages and run `run.bat` (see [Quick start](#quick-start)).
 
+## Scope
+
+Unity.Cursory is the maintained Cursory: a faithful port of the original game, so its gameplay is fixed and only bugs
+are fixed. The complete product, every epic, feature and story with what is built, is in [SPEC.md](SPEC.md); the
+current finish line, MS-34 "Unity.Cursory 1.0: the faithful port, playable online with friends", is in
+[RELEASE.md](RELEASE.md). How the system is put together and the laws that keep it coherent are in
+[BIBLE.md](BIBLE.md).
+
 ## Why
 
 - Play a puzzle where the heavy blocks need teamwork: a block's Mass says how many cursors it takes to move it, and you find out by pulling together.
