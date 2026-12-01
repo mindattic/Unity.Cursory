@@ -242,4 +242,4 @@ release step.
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design notes, code and the ticket history; MS-34 is the finished product; `docs/design/puzzles.md` ideas recorded as never in the product | MAT-T395 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 2 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 2 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
