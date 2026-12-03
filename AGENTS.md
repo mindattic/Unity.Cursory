@@ -6,8 +6,8 @@ copy under a provider-specific command folder.
 
 ## Deploy
 
-- The Windows client: the root `run.ps1` (the shared run menu; `/deploy` runs `run.ps1 -Redeploy`), deploying to
-  `R:\MindAttic\Apps\Unity.Cursory\{Debug,Release}`.
-- The dedicated server: `tools\host.ps1` (Unity.Multiplayer's `mp-host game`; see docs/hosting.md). When `/deploy` is
-  asked for the server (`/deploy server`, or any `-Profile`/mp-host option), run
+- The Windows client: the root `run.ps1` (the shared run menu; `/release` runs `run.ps1 -Redeploy`), deploying one
+  flat Release player to `<Release folder>\Unity.Cursory\`. Run Debug opens the project in the Unity Editor.
+- The dedicated server: `tools\host.ps1` (Unity.Multiplayer's `mp-host game`; see docs/hosting.md). When the server
+  deploy is asked for ("deploy the server", or any `-Profile`/mp-host option), run
   `powershell -NoProfile -ExecutionPolicy Bypass -File tools\host.ps1` with those options instead of `run.ps1`.

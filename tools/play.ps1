@@ -20,7 +20,7 @@
 .PARAMETER Wait
     Wait for the player to exit and return its exit code.
 .PARAMETER OutDir
-    Where the player is deployed. Defaults to run.ps1's Release copy, R:\MindAttic\Apps\Unity.Cursory\Release.
+    Where the player is deployed. Defaults to run.ps1's Release copy, <Release folder>\Unity.Cursory.
 .EXAMPLE
     tools\play.ps1
     tools\play.ps1 -Build
@@ -31,12 +31,16 @@ param(
     [switch]$Sound,
     [switch]$Wait,
     [switch]$Headless,
-    [string]$OutDir = 'R:\MindAttic\Apps\Unity.Cursory\Release',
+    [string]$OutDir,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$PlayerArgs
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot   # tools\ -> repo root
+if (-not $OutDir) {
+    . (Join-Path $repoRoot '..\mindattic-agent-standard\shared\paths.ps1')
+    $OutDir = Join-Path (Get-MindAtticRelease) 'Unity.Cursory'
+}
 $exe = Join-Path $OutDir 'Unity.Cursory.exe'
 $log = Join-Path $repoRoot 'Logs/play.log'
 

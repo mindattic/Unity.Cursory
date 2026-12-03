@@ -9,7 +9,7 @@ namespace Unity.Cursory.EditorTools
     /// <summary>
     /// The Windows client build (UC-T27): one StandaloneWindows64 player of <see cref="ProjectSetup.ScenePath"/>, for a
     /// manual build into Build/. The deployed client comes from the root <c>run.ps1</c> / <c>run.bat</c> (the shared run
-    /// menu), which builds R:\MindAttic\Apps\Unity.Cursory\Debug and \Release with the shared Unity publish.
+    /// menu), which builds one flat Release player into &lt;Release folder&gt;\Unity.Cursory with the shared Unity publish.
     /// The dedicated server is built separately, by Unity.Multiplayer's <c>mp-host game</c> (<c>tools/host.ps1</c>).
     /// Player settings (window mode, resolution) are left as ProjectSettings has them, so a deploy never dirties the repo.
     ///

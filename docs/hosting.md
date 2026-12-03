@@ -12,8 +12,8 @@ general picture (profiles, ports, TLS, updates) read the library's
 
 | Entry point | Deploys | How |
 |---|---|---|
-| `tools/host.ps1` | the **dedicated server** | a thin call to Unity.Multiplayer's `mp-host game`; `/deploy server` runs it (see AGENTS.md). This page. |
-| `run.ps1` / `run.bat` (repo root) | the **Windows client** on this PC | the MindAttic shared run menu (`Invoke-AppRun`, kind unity): 1) Redeploy builds Debug and Release into `R:\MindAttic\Apps\Unity.Cursory\Debug` and `\Release`, 2) Run Debug, 3) Run Release; `13` is Deploy & Run. Plain `/deploy` runs `run.ps1 -Redeploy`. |
+| `tools/host.ps1` | the **dedicated server** | a thin call to Unity.Multiplayer's `mp-host game`; a server deploy request runs it (see AGENTS.md). This page. |
+| `run.ps1` / `run.bat` (repo root) | the **Windows client** on this PC | the MindAttic shared run menu (`Invoke-AppRun`, kind unity): 1) Redeploy builds one flat Release player into `<Release folder>\Unity.Cursory`, 2) Run Debug opens the Unity Editor, 3) Run Release; `13` is Deploy & Run. `/release` runs `run.ps1 -Redeploy`. |
 
 The client deploy is the same one every MindAttic program uses: the Unity batch build (the Editor must be closed) of the
 enabled Build Settings scenes, `Main.unity`, into each deploy folder. `.\run.ps1 -Redeploy -DryRun` only prints what it

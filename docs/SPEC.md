@@ -25,7 +25,7 @@ rules and its feel, playable online with friends from any network and bug-hunted
 - Networked co-op: cursors and bodies in sync, votes, whistles, the front end, reconnects.
 - A Linux dedicated server, headless bots and an end-to-end bot test.
 - Client presentation: HUD, minimap, tether camera, per-player settings.
-- Launch modes (muted, headless) and the Windows player on `R:\MindAttic\Apps\Unity.Cursory`.
+- Launch modes (muted, headless) and the Windows player in `<Release folder>\Unity.Cursory`.
 - Join by code over Unity Relay for a home host, with no port forwarding.
 
 ### 2.2 Never in the product
@@ -190,15 +190,15 @@ Friends join from anywhere, and the players are deployed where the owner runs th
 
 #### F5.2 Installed Windows players — UC-T73 — MS-34
 - **S5.2.1 Installed Windows players** — UC-T68 — MS-34
-  As the owner, I want Debug and Release players at `R:\MindAttic\Apps\Unity.Cursory`, so that I run the game from
+  As the owner, I want one flat Release player at `<Release folder>\Unity.Cursory`, so that I run the game from
   the standard place.
   Acceptance:
-  - Given `run.ps1 -Redeploy`, when it finishes, then `R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe`
+  - Given `run.ps1 -Redeploy`, when it finishes, then `<Release folder>\Unity.Cursory\Unity.Cursory.exe`
     exists.
 - **S5.2.2 Retire the C: copy** — UC-T69 — MS-34 (requires UC-T68)
-  As the owner, I want the old `C:\Apps\Unity.Cursory` removed once R: works, so that there is one copy.
+  As the owner, I want the old `C:\Apps\Unity.Cursory` removed once the Release-folder player works, so that there is one copy.
   Acceptance:
-  - Given the R: players run, when cleanup runs, then `C:\Apps\Unity.Cursory` is gone.
+  - Given the Release-folder player runs, when cleanup runs, then `C:\Apps\Unity.Cursory` is gone.
 
 ### E6. Stable 1.0 — UC-T71 — MS-34
 Unity.Cursory 1.0 is bug-hunted and documented as the maintained Cursory. This epic is the release's polish and

@@ -84,12 +84,12 @@ Close the Unity Editor on the project, then run:
 .\run.bat
 ```
 
-It opens the MindAttic run menu: **1) Redeploy** builds the Windows player in Debug and Release into `R:\MindAttic\Apps\Unity.Cursory\Debug` and `\Release`, **2) Run Debug** and **3) Run Release** start those copies, and picks combine (`13` is Deploy & Run). Unattended, `.\run.ps1 -Redeploy -RunRelease` does the same; `.\run.ps1 -Redeploy -DryRun` only prints what it would build.
+It opens the MindAttic run menu: **1) Redeploy** builds the Windows Release player flat into `<Release folder>\Unity.Cursory`, **2) Run Debug** opens the project in the Unity Editor and **3) Run Release** starts the deployed copy, and picks combine (`13` is Deploy & Run). Unattended, `.\run.ps1 -Redeploy -RunRelease` does the same; `.\run.ps1 -Redeploy -DryRun` only prints what it would build.
 
 To play from the editor instead, open the project in Unity 6000.4.3f1 and press Play on `Assets/Unity.Cursory/Scenes/Main.unity`.
 
 For a quick dev launch without the menu, `tools\play.ps1` starts the deployed
-`R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe` (deploying it with `run.ps1 -Redeploy` first if it is missing; `-Build` rebuilds,
+`<Release folder>\Unity.Cursory\Unity.Cursory.exe` (deploying it with `run.ps1 -Redeploy` first if it is missing; `-Build` rebuilds,
 `-Wait` waits for it to exit, the log goes to `Logs\play.log`):
 
 ```powershell
@@ -110,8 +110,8 @@ starting the game never plays whistles at you. Pass `-Sound` to launch with audi
 its own when you start `Unity.Cursory.exe` yourself:
 
 ```powershell
-$env:MINDATTIC_CLI_MUTED = '1'; R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe
-R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe -muted
+$env:MINDATTIC_CLI_MUTED = '1'; & "<Release folder>\Unity.Cursory\Unity.Cursory.exe"
+& "<Release folder>\Unity.Cursory\Unity.Cursory.exe" -muted
 ```
 
 The mute is the shared `com.mindattic.unity.shared` session mute (see [Unity.Shared's README](https://github.com/mindattic/Unity.Shared#readme), "Session mute"): read before the first scene loads, it

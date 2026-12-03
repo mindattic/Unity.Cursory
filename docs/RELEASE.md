@@ -16,15 +16,15 @@ repo is an archive candidate.
 
 ## 2. The milestone: Unity.Cursory 1.0 {#milestone}
 - **Milestone:** MS-34, "Unity.Cursory 1.0: the faithful port, playable online with friends"
-- **Published means:** an internal Windows player at `R:\MindAttic\Apps\Unity.Cursory\{Debug,Release}`, started
+- **Published means:** an internal Windows Release player at `<Release folder>\Unity.Cursory\`, started
   from `run.bat`; the dedicated server through Unity.Multiplayer's `mp-host game`.
 - **The natural stopping point:** the 14-level port plays end to end with two or more players, and a home host's
   friends can join by code from another network without port forwarding. The game is then complete as a port: the
   BIBLE promises "a port, not a redesign", so new mechanics would be a different game.
 
 ## 3. Done when (acceptance checks)
-1. build — `run.ps1 -Redeploy` builds the Windows player for Debug and Release.
-2. exists — `R:\MindAttic\Apps\Unity.Cursory\Release\Unity.Cursory.exe`.
+1. build — `run.ps1 -Redeploy` builds the Windows Release player.
+2. exists — `<Release folder>\Unity.Cursory\Unity.Cursory.exe`.
 3. signoff — the owner hosts at home, a friend joins by code from another network, and they finish a two-player
    level.
 
@@ -46,8 +46,8 @@ is listed once, with its reason, in [SPEC.md §2.2](SPEC.md#22-never-in-the-prod
 See `docs/BIBLE.md` §6. In short: all 14 levels ported with their Masses, server physics on Physics2D, networked
 cursors and body sync, goals, circuit and win detection, votes and whistles, the physical rope tether (UC-T33),
 tether camera (UC-T34), menus, lobby, reconnect, headless bots that solve level 2, and the shared run menu
-(f3b29b7, MAT-T315). The R: deploy has not run yet (no `R:\MindAttic\Apps\Unity.Cursory` today; the old
-`C:\Apps\Unity.Cursory` player is still there).
+(f3b29b7, MAT-T315). The Release-folder deploy has not run yet (no `<Release folder>\Unity.Cursory` today; the old
+`C:\Apps\Unity.Cursory` player is still there, to be removed by UC-T69).
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/docs/tickets (CUR-T36). Legion vote: **Approve**, plurality

@@ -109,3 +109,7 @@ _Nothing recorded yet._
 | UC-T86 | 2026-11-30 | feature | closed | HUD, minimap, camera, tethers drawn and per-player settings | built: docs/BIBLE.md Â§6, f3b29b7 |
 | UC-T87 | 2026-11-30 | feature | closed | Project skeleton, muted and headless launches, the Windows build pipeline | built: docs/BIBLE.md Â§6, f3b29b7 |
 | UC-T88 | 2026-11-30 | feature | closed | Cursory's 14 levels, rules and physics ported unchanged to Unity 6 | built: docs/BIBLE.md §6 |
+| UC-T89 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| UC-T90 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| UC-T91 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| UC-T92 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |

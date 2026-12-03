@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Server only: the Windows client is deployed by the root run.ps1 / run.bat (the shared run menu) to
-    R:\MindAttic\Apps\Unity.Cursory\{Debug,Release}. `/deploy server` runs this script (see AGENTS.md); everything it
+    <Release folder>\Unity.Cursory (one flat Release copy). A server deploy request runs this script (see AGENTS.md); everything it
     does is generic `mp-host game`, which finds
     Unity 6000.4.3f1 from ProjectSettings/ProjectVersion.txt, builds the server package from Main.unity (the first
     Build Settings scene) with the library's batch build, and runs the mp-host pipeline. Defaults (server name
