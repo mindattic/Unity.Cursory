@@ -84,6 +84,7 @@ namespace Unity.Cursory
                 }
 
                 Holding = hit;
+                _client.Sounds?.Play(Sfx.Grab);
                 return PressOutcome.Grabbed;
             }
 
@@ -155,6 +156,7 @@ namespace Unity.Cursory
             Holding = PickResult.Nothing;
             CursorAvatar me = _client.LocalAvatar;
             if (me != null && me.IsSpawned) me.Release();
+            _client.Sounds?.Play(Sfx.Release);
         }
     }
 }

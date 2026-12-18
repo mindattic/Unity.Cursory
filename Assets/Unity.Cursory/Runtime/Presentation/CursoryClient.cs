@@ -125,6 +125,9 @@ namespace Unity.Cursory
         /// <summary>Whistle sound.</summary>
         public WhistleAudio Audio { get; private set; }
 
+        /// <summary>Every other sound: grabs, goals, wins, levels, players, votes, warnings and menus (UC-T98).</summary>
+        public GameSfx Sounds { get; private set; }
+
         /// <summary>When true (the default), the mouse drives <see cref="Pointer"/> every frame; tests turn it off and drive it themselves.</summary>
         public bool ReadDevices { get; set; } = true;
 
@@ -239,6 +242,8 @@ namespace Unity.Cursory
             client.World = new GameObject("Cursory World").AddComponent<WorldView>();
             client.World.transform.SetParent(go.transform, false);
             client.Audio = go.AddComponent<WhistleAudio>();
+            client.Sounds = go.AddComponent<GameSfx>();
+            client.Sounds.Bind(client);
             client.Hud = CursoryHud.Create(session, LevelCount());
             client.Minimap = MinimapView.Create(client.Hud.Canvas);
             client.Minimap.Map.Panned += world =>
