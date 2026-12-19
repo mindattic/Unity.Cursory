@@ -2,7 +2,7 @@
 # Unity.Cursory
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-cursory/)**
+[![Unity.Cursory tour](https://mindattic.com/projects/unity-cursory/shots/unity-cursory-shot-00.jpg)](https://mindattic.com/projects/unity-cursory/)
 <!-- /mindattic:showcase -->
 
 Cursory, the co-op physics puzzle, rebuilt in Unity 6 with dedicated-server and host multiplayer.
