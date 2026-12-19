@@ -16,7 +16,12 @@ namespace Unity.Cursory
     /// the next levels switched by the room's vote, a try at each one's block, and the in-game menu -- and loops, about
     /// three minutes a lap. Esc quits; a mouse click, a wheel turn or any other key hands the game back to the player.
     /// </summary>
-    /// <remarks>Nothing is saved: Cursory keeps no scores, and the tour never touches the player's name, colour or settings.</remarks>
+    /// <remarks>
+    /// <para>Nothing is saved: Cursory keeps no scores, and the tour never touches the player's name, colour or settings.</para>
+    /// <para>UC-T101: as host, the tour pulls a block with a second, server-side hand playing the plan's role B, so the
+    /// levels built for two cursors (2 and 4) get solved too; it keeps ticking unfocused (a recorder takes focus); and a
+    /// level still on screen after <see cref="TourPacing.LevelSeconds"/> is left for the next, wrapping to level 1.</para>
+    /// </remarks>
     [DisallowMultipleComponent]
     public sealed class CursoryTour : MonoBehaviour
     {
@@ -32,8 +37,15 @@ namespace Unity.Cursory
         /// <summary>Seconds a lap spends on each later level.</summary>
         public const float VisitSeconds = 16f;
 
+        /// <summary>The server-side cursor id of the tour's second hand; no client is ever given it.</summary>
+        private const ulong HelperCursor = ulong.MaxValue;
+
         private CursoryClient _client;
-        private float _ms;
+        private PhysicsWorld _helperWorld;
+        private float _levelSeconds;
+        private float _stepStarted;
+        private int _step;
+        private bool _announced;
 
         /// <summary>True while the tour drives the game (false once the player took over).</summary>
         public bool Running { get; private set; }
@@ -56,13 +68,15 @@ namespace Unity.Cursory
             string[] args = Environment.GetCommandLineArgs();
             if (!Requested(args) || !CursoryClient.ShouldPresent(args, Application.isBatchMode)) return;
             if (FindAnyObjectByType<CursoryTour>() != null) return;
+            Application.runInBackground = true;
             DontDestroyOnLoad(new GameObject("Cursory Tour").AddComponent<CursoryTour>().gameObject);
         }
 
         private void Start()
         {
+            _levelSeconds = TourPacing.LevelSeconds(Environment.GetCommandLineArgs());
             Running = true;
-            StartCoroutine(Run());
+            StartCoroutine(Run(1));
         }
 
         private void Update()
@@ -79,8 +93,24 @@ namespace Unity.Cursory
             bool touched = (keys != null && keys.anyKey.wasPressedThisFrame)
                 || (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame
                     || mouse.middleButton.wasPressedThisFrame || mouse.scroll.ReadValue().y != 0f));
-            if (touched) HandBack();
+            if (touched)
+            {
+                HandBack();
+                return;
+            }
+
+            if (_step > 0 && _client != null && _client.IsInGame && TourPacing.Overdue(_stepStarted, Time.unscaledTime, _levelSeconds))
+            {
+                int next = TourPacing.NextLevel(_step, LevelCount(), LevelsPerLap);
+                Debug.Log("Unity.Cursory: tour spent " + _levelSeconds + " s on level " + _step + "; moving on to level " + next + ".");
+                StopAllCoroutines();
+                DropHelper();
+                _client.Pointer.CancelAll();
+                StartCoroutine(Run(next));
+            }
         }
+
+        private void OnDestroy() => DropHelper();
 
         /// <summary>Stops driving and gives the mouse back to the player.</summary>
         public void HandBack()
@@ -88,6 +118,7 @@ namespace Unity.Cursory
             if (!Running) return;
             Running = false;
             StopAllCoroutines();
+            DropHelper();
             if (_client != null)
             {
                 _client.Pointer.CancelAll();
@@ -97,14 +128,20 @@ namespace Unity.Cursory
             Debug.Log("Unity.Cursory: the tour handed the game back to the player.");
         }
 
-        private IEnumerator Run()
+        private IEnumerator Run(int first)
         {
+            _step = 0;
             while ((_client = FindAnyObjectByType<CursoryClient>()) == null) yield return null;
             _client.ReadDevices = false;
-            Debug.Log("Unity.Cursory: tour started (" + TourArg + "); Esc quits, any click or key takes over.");
+            if (!_announced)
+            {
+                _announced = true;
+                Debug.Log("Unity.Cursory: tour started (" + TourArg + "); Esc quits, any click or key takes over.");
+            }
 
             while (true)
             {
+                _step = 0;
                 yield return EnterGame();
                 if (!_client.IsInGame)
                 {
@@ -112,13 +149,16 @@ namespace Unity.Cursory
                     continue;
                 }
 
-                yield return Level1();
-                int count = LevelCount();
-                for (int level = 2; level <= Mathf.Min(LevelsPerLap, count); level++)
+                int last = Mathf.Min(LevelsPerLap, LevelCount());
+                for (int level = first; level <= last; level++)
                 {
-                    yield return Visit(level);
+                    _step = level;
+                    _stepStarted = Time.unscaledTime;
+                    yield return level == 1 ? Level1() : Visit(level);
                 }
 
+                first = 1;
+                _step = 0;
                 yield return Menu();
             }
         }
@@ -154,6 +194,7 @@ namespace Unity.Cursory
         private IEnumerator Level1()
         {
             yield return SwitchTo(1);
+            _stepStarted = Time.unscaledTime;
             yield return Frame(1, 4f);
             yield return Whistle();
             BotPlan plan = PlanFor(1);
@@ -163,7 +204,7 @@ namespace Unity.Cursory
                 yield break;
             }
 
-            yield return Pull(plan, SolveSeconds, untilSolved: true);
+            yield return Pull(plan, Mathf.Min(SolveSeconds, _levelSeconds - 12f), untilSolved: true);
             yield return Wait(4f);
         }
 
@@ -172,6 +213,7 @@ namespace Unity.Cursory
         {
             yield return SwitchTo(level);
             if (_client.LevelNumber != level) yield break;
+            _stepStarted = Time.unscaledTime;
             yield return Frame(level, 3.5f);
             yield return Whistle();
             BotPlan plan = PlanFor(level);
@@ -256,7 +298,10 @@ namespace Unity.Cursory
             yield return Wait(1.2f);
         }
 
-        /// <summary>Grabs role A's end of the block's leading edge and pulls along the plan's route, as the bots do.</summary>
+        /// <summary>
+        /// Grabs role A's end of the block's leading edge and pulls along the plan's route, as the bots do, with the
+        /// host's second hand on role B's end when this peer runs the simulation.
+        /// </summary>
         private IEnumerator Pull(BotPlan plan, float seconds, bool untilSolved)
         {
             yield return Glide(GrabPoint(plan), 0.8f);
@@ -269,8 +314,10 @@ namespace Unity.Cursory
                 yield break;
             }
 
+            bool helped = GrabHelper(plan);
             float end = Time.unscaledTime + seconds;
             Vector2 cursor = grab;
+            Vector2 helper = BlockAt(plan);
             while (Time.unscaledTime < end && !(untilSolved && _client.LevelState != null && _client.LevelState.LevelSolved))
             {
                 if (!_client.Bodies.ContainsKey(plan.Block.Id)) break;
@@ -278,12 +325,49 @@ namespace Unity.Cursory
                 var (tx, ty) = plan.CursorTarget(BotRole.A, block.x, block.y);
                 cursor = Vector2.MoveTowards(cursor, new Vector2(tx, ty), 900f * Time.unscaledDeltaTime);
                 MoveTo(cursor);
+                if (helped)
+                {
+                    var (hx, hy) = plan.CursorTarget(BotRole.B, block.x, block.y);
+                    helper = Vector2.MoveTowards(helper, new Vector2(hx, hy), 900f * Time.unscaledDeltaTime);
+                    MoveHelper(helper);
+                }
+
                 yield return null;
             }
 
             _client.Pointer.PointerUp(Now());
+            DropHelper();
             bool solved = _client.LevelState != null && _client.LevelState.LevelSolved;
             Debug.Log("Unity.Cursory: tour " + (solved ? "solved" : "let go of") + " level " + _client.LevelNumber + ".");
+        }
+
+        /// <summary>
+        /// On the host, ties a second server-side cursor to role B's end of the block's leading edge (the second bot's
+        /// grip), so a block too heavy for one cursor moves. False off the server or when the grab misses.
+        /// </summary>
+        private bool GrabHelper(BotPlan plan)
+        {
+            ServerSimulation sim = ServerSimulation.For(_client.Session);
+            PhysicsWorld world = sim != null && sim.World != null && !sim.World.IsDisposed ? sim.World : null;
+            if (world == null) return false;
+            Vector2 block = BlockAt(plan);
+            var (gx, gy) = plan.GrabPoint(BotRole.B, block.x, block.y);
+            world.MoveCursor(HelperCursor, gx, gy);
+            _helperWorld = world;
+            if (world.Grab(HelperCursor, plan.Block.Id, gx, gy)) return true;
+            DropHelper();
+            return false;
+        }
+
+        private void MoveHelper(Vector2 world)
+        {
+            if (_helperWorld != null && !_helperWorld.IsDisposed) _helperWorld.MoveCursor(HelperCursor, world.x, world.y);
+        }
+
+        private void DropHelper()
+        {
+            if (_helperWorld != null && !_helperWorld.IsDisposed) _helperWorld.RemoveCursor(HelperCursor);
+            _helperWorld = null;
         }
 
         /// <summary>Role A's end of the block's leading edge, a little inside it so the press lands on the block.</summary>

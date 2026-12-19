@@ -354,7 +354,7 @@ namespace Unity.Cursory
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused) Pointer?.CancelAll();
+            if (!focused && ReadDevices) Pointer?.CancelAll();   // the tour keeps its grab when a recorder takes focus (UC-T101)
         }
 
         private void OnDestroy()
