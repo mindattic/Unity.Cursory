@@ -109,7 +109,19 @@ _Nothing recorded yet._
 | UC-T86 | 2026-11-30 | feature | closed | HUD, minimap, camera, tethers drawn and per-player settings | built: docs/BIBLE.md Â§6, f3b29b7 |
 | UC-T87 | 2026-11-30 | feature | closed | Project skeleton, muted and headless launches, the Windows build pipeline | built: docs/BIBLE.md Â§6, f3b29b7 |
 | UC-T88 | 2026-11-30 | feature | closed | Cursory's 14 levels, rules and physics ported unchanged to Unity 6 | built: docs/BIBLE.md §6 |
-| UC-T89 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| UC-T89 | 2026-12-03 | fix | closed | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | c040894 |
 | UC-T90 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| UC-T91 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| UC-T92 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| UC-T91 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| UC-T92 | 2026-12-03 | fix | wont-do | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | duplicate of UC-T89 (c040894) |
+| UC-T93 | 2026-12-17 | feature | closed | App icon in assets (icon.ico, icon.png, icon-1024.png), drawn by MindAttic.Agency shared/make-app-icon.ps1; part of MAT-T703 | f44f113 |
+| UC-T94 | 2026-12-17 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| UC-T95 | 2026-12-17 | feature | open | Intake works as one: wire its features together and prove the epic's acceptance end to end | — |
+| UC-T96 | 2026-12-17 | feature | closed | Player icon set to Assets/icon-1024.png (Player Settings > Icon, every Standalone size), so the built game stops showing Unity's default icon; part of MAT-T703 | e2de526 |
+| UC-T97 | 2026-12-17 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| UC-T98 | 2026-12-18 | feature | closed | Self-playing showcase with the tour flag, procedural SFX for grabs, releases, goals, wins, level start, players, votes, warnings, pause and menus, and run.ps1 Tour | 20720d9 |
+| UC-T99 | 2026-12-18 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| UC-T100 | 2026-12-19 | fix | open | Unity.Cursory --tour stalls at Level 4 (Stand together, then heave): the bot never solves it, so most of the 150 s tour is one still frame; the tour must keep progressing (solve or skip ahead) (part of MAT-T721) | — |
+| UC-T101 | 2026-12-19 | fix | open | Unity.Cursory --tour stalls at Level 4 (Stand together, then heave): the bot never solves it, so most of the 150 s tour is one still frame; the tour must keep progressing, solve or skip ahead (part of MAT-T721) | — |
+| UC-T102 | 2026-12-19 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| UC-T103 | 2026-12-19 | fix | open | Unity.Cursory tour solves the shape, wall and wire levels too (level 3 'Pivot the couch' and levels past 5): BotPlan only plans one-block goals, so the tour just frames those and moves on; give the tour (and bots) a plan for compound shapes and circuits, and widen LevelsPerLap once they solve | — |
+| UC-T104 | 2026-12-19 | fix | closed | Tour solves the two-cursor block levels (2, 4) with a host-side second hand, moves on after --tour-level-seconds on a level, keeps its grab and ticking unfocused | 36bcd90 |
