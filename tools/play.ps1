@@ -53,9 +53,14 @@ New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
 if ($Headless) {
     # UC-T51: the shared launcher adds --headless -batchmode -nographics -logFile and waits for the ready line.
     $headlessArgs = @{ Exe = $exe; LogFile = $log; Wait = $true }
-    if ($PlayerArgs) { & (Join-Path $repoRoot '..\Unity.Shared\tools\Start-Headless.ps1') @headlessArgs @PlayerArgs }
+    $started = if ($PlayerArgs) { & (Join-Path $repoRoot '..\Unity.Shared\tools\Start-Headless.ps1') @headlessArgs @PlayerArgs }
     else { & (Join-Path $repoRoot '..\Unity.Shared\tools\Start-Headless.ps1') @headlessArgs }
-    exit $LASTEXITCODE
+    if ($LASTEXITCODE -or -not $Wait) { $started; exit $LASTEXITCODE }
+    # -Wait: the launcher returned at the ready line; the caller wants the player's own exit code.
+    $player = Get-Process -Id $started.ProcessId -ErrorAction Stop
+    $null = $player.Handle   # without the handle held, ExitCode reads empty after the exit
+    $player.WaitForExit()
+    exit $player.ExitCode
 }
 
 $arguments = @('-logFile', "`"$log`"")
