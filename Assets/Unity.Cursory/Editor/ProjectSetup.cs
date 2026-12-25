@@ -49,6 +49,8 @@ namespace Unity.Cursory.EditorTools
         [MenuItem("Unity.Cursory/Set Up Front End")]
         public static void SetUpFrontEnd()
         {
+            // OpenScene(Single) below drops unsaved edits without asking.
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var settings = AssetDatabase.LoadAssetAtPath<NetFrontEndSettings>(FrontEndSettingsPath);
             if (settings == null)
             {
@@ -180,6 +182,7 @@ namespace Unity.Cursory.EditorTools
         [MenuItem("Unity.Cursory/Set Up Server Scene")]
         public static void SetUpServerScene()
         {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             NetSceneSetupResult result = NetSceneSetup.Run(scene, new NetSceneSetupOptions());
             bool changed = result.Changes.Count > 0;
