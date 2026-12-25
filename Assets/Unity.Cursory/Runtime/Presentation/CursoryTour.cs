@@ -41,6 +41,7 @@ namespace Unity.Cursory
         private const ulong HelperCursor = ulong.MaxValue;
 
         private CursoryClient _client;
+        private JoinCodeProvider? _joinCodesBefore;
         private PhysicsWorld _helperWorld;
         private float _levelSeconds;
         private float _stepStarted;
@@ -81,7 +82,12 @@ namespace Unity.Cursory
 
         private void Update()
         {
-            if (!Running) return;
+            if (!Running)
+            {
+                RestoreJoinCodes();
+                return;
+            }
+
             Keyboard keys = Keyboard.current;
             if (keys != null && keys.escapeKey.wasPressedThisFrame)
             {
@@ -126,6 +132,20 @@ namespace Unity.Cursory
             }
 
             Debug.Log("Unity.Cursory: the tour handed the game back to the player.");
+        }
+
+        /// <summary>
+        /// After a hand-back, turns join codes back on for the games the player hosts: the tour switched them off on the
+        /// bootstrap, which takes a change only once the tour's session has ended.
+        /// </summary>
+        private void RestoreJoinCodes()
+        {
+            if (!_joinCodesBefore.HasValue) return;
+            NetBootstrap bootstrap = NetBootstrap.Instance;
+            if (bootstrap == null || bootstrap.Session.IsActive) return;
+            JoinCodeProvider before = _joinCodesBefore.Value;
+            bootstrap.Configure(c => c.JoinCodes = before);
+            _joinCodesBefore = null;
         }
 
         private IEnumerator Run(int first)
@@ -180,7 +200,12 @@ namespace Unity.Cursory
             if (frontEnd.State == FrontEndState.Menu)
             {
                 NetBootstrap bootstrap = NetBootstrap.Instance;
-                if (bootstrap != null && !bootstrap.Session.IsActive) bootstrap.Configure(c => c.JoinCodes = JoinCodeProvider.None);
+                if (bootstrap != null && !bootstrap.Session.IsActive)
+                {
+                    if (!_joinCodesBefore.HasValue) _joinCodesBefore = bootstrap.DefaultConfig.JoinCodes;
+                    bootstrap.Configure(c => c.JoinCodes = JoinCodeProvider.None);
+                }
+
                 frontEnd.Host();
             }
 
