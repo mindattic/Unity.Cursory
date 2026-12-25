@@ -65,7 +65,8 @@ if ($Headless) {
 
 $arguments = @('-logFile', "`"$log`"")
 if (-not $Sound) { $arguments += '-muted' }
-if ($PlayerArgs) { $arguments += $PlayerArgs }
+# Start-Process joins the arguments with spaces and quotes none of them.
+if ($PlayerArgs) { $arguments += @($PlayerArgs | ForEach-Object { if ($_ -match '\s' -and $_ -notmatch '"') { '"' + ($_ -replace '(\\+)$', '$1$1') + '"' } else { $_ } }) }
 
 # The child inherits this process's environment; set the mute only around the launch.
 $previous = $env:MINDATTIC_CLI_MUTED
