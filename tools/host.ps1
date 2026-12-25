@@ -43,7 +43,8 @@ $repoDir = Split-Path -Parent $PSScriptRoot   # tools\ -> repo root
 
 $verb = if ($Down) { 'down' } elseif ($HostingProfile -eq 'Local') { 'local' } else { 'deploy' }
 $arguments = @('game', $verb, '--project', $repoDir)
-if ($verb -eq 'deploy') { $arguments += @('--profile', $HostingProfile) }
+# A -Profile named with -Down goes through too: mp-host refuses a hosted one ('down' stops only the Local server).
+if ($verb -eq 'deploy' -or ($Down -and $PSBoundParameters.ContainsKey('HostingProfile'))) { $arguments += @('--profile', $HostingProfile) }
 if ($DryRun) { $arguments += '--dry-run' }
 if ($SkipBuild -and -not $Down) { $arguments += '--skip-build' }
 if ($MpHostArgs) { $arguments += $MpHostArgs }
